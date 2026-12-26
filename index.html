@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>grapesjs-co2 — demo</title>
+    <link rel="stylesheet" href="/node_modules/grapesjs/dist/css/grapes.min.css" />
+    <style>
+      html, body { margin: 0; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="gjs"></div>
+    <script type="module">
+      import grapesjs from 'grapesjs';
+      import grapesjsCo2 from './src/index.ts';
+
+      const lang = new URLSearchParams(location.search).get('lang');
+      window.editor = grapesjs.init({
+        container: '#gjs',
+        height: '100%',
+        storageManager: false,
+        i18n: lang ? { locale: lang, detectLocale: false } : {},
+        plugins: [grapesjsCo2],
+        pluginsOpts: { [grapesjsCo2]: {} },
+        components: `
+          <section style="padding:40px;font-family:system-ui,sans-serif">
+            <h1>Carbon footprint badge</h1>
+            <p>Drag the "Carbon footprint" block from the Extra category, or edit these two.</p>
+            <div style="margin:16px 0"><div data-gjs-co2></div></div>
+            <div style="margin:16px 0"><div data-gjs-co2 class="gjs-co2 gjs-co2--card" data-co2-green="yes"></div></div>
+          </section>`,
+      });
+    </script>
+  </body>
+</html>
