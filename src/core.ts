@@ -137,9 +137,11 @@ export function isPublicHost(host: string): boolean {
 export function checkGreen(domain: string): Promise<boolean> {
   if (!isPublicHost(domain)) return Promise.resolve(false);
   try {
-    const check = typeof hosting === 'function' ? hosting : hosting.check;
+    // Typed here: Deno (JSR) reads the package's own types, not src/co2js.d.ts.
+    const h: any = hosting;
+    const check: (domain: string) => Promise<boolean> = typeof h === 'function' ? h : h.check;
     return check(domain).then(
-      (v) => v === true,
+      (v: boolean) => v === true,
       () => false,
     );
   } catch {
