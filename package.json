@@ -13,7 +13,8 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/grapesjs-co2.js",
       "require": "./dist/grapesjs-co2.umd.cjs"
-    }
+    },
+    "./site.js": "./dist/grapesjs-co2.site.js"
   },
   "files": [
     "dist",
