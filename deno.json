@@ -1,0 +1,37 @@
+{
+  "name": "@shibisty/grapesjs-co2",
+  "version": "0.1.0",
+  "description": "GrapesJS plugin: a carbon footprint badge for the sites you build — estimates the CO2e of a page view with CO2.js (Sustainable Web Design model), on the published page and in the editor.",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "imports": {
+    "grapesjs": "npm:grapesjs@^0.21.13"
+  },
+  "unstable": [
+    "sloppy-imports"
+  ],
+  "nodeModulesDir": "none",
+  "minimumDependencyAge": 0,
+  "compilerOptions": {
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "noImplicitOverride": false
+  },
+  "publish": {
+    "include": [
+      "src",
+      "README.md",
+      "LICENSE"
+    ],
+    "exclude": [
+      "src/**/*.test.ts",
+      "src/**/*.spec.ts",
+      "src/augment.ts"
+    ]
+  }
+}
